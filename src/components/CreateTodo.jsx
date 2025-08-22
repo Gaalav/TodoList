@@ -13,8 +13,8 @@ export function CreateTodo({ todos, setTodos }) {
     }
 
     return (
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div className="create-wrapper">
+            <div className="crtdo">
                 <input
                     id="task"
                     type="text"
@@ -27,6 +27,6 @@ export function CreateTodo({ todos, setTodos }) {
                 />
                 <button onClick={addTodo}>Add</button>
             </div>
-        </div>
+            </div>
     );
 }

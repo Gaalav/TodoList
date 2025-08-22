@@ -1,0 +1,61 @@
+body {
+    background-color: #1E1C1C;
+}
+h1{
+    color: #28ce27;
+}
+#app {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.todo{
+    background-color: #212121;
+    display: grid;
+    grid-template-columns: 1fr 7.5fr repeat(2, 2.5fr);
+    grid-template-rows: repeat(1, 1fr);
+    grid-column-gap: 0.1%;
+    grid-row-gap: 10px;
+    max-width: 90%;
+    align-items: center;
+    justify-items: center;
+    margin: 8px auto;
+    padding: 16px 18px; /* larger padding */
+    
+}
+
+/* Prevent horizontal scrolling from long words/URLs */
+html, body { max-width: 100%; overflow-x: hidden; align-items: center; }
+.todo > * { min-width: 0; }
+.todo h3 { margin: 0; overflow-wrap: anywhere; color: #7ae679; font-size: 1.15rem; font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif }
+.todo h3.completed { text-decoration: line-through; }
+.todo input[type="text"] { width: 100%; min-width: 0; font-size: 1rem; padding: 10px; border-radius: 10px; border: 1px solid #3a3a3a; background: #2a2a2a; color: #eaeaea; }
+.todo button { font-size: 1rem; padding: 8px; border-radius: 8px; border: 1px solid #3a3a3a; background: #2b2b2b; color: #eaeaea; }
+.todo input[type="checkbox"] { width: fit-content; height: fit-content; }
+
+.crtdo {
+    background-color: #212121;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin: 10px auto;
+    padding: 15px;
+    border: 1px solid #2b2b2b;
+    border-radius: 10px;
+}
+
+.create-wrapper { display: flex; justify-content: center; }
+
+
+.crtdo input[type="text"] { font-size: 1rem; padding: 10px; border-radius: 10px; border: 1px solid #3a3a3a; background: #2a2a2a; color: #eaeaea; }
+.crtdo button { font-size: 1rem; padding: 8px 12px; border-radius: 10px; border: 1px solid #3a3a3a; background: #2b2b2b; color: #eaeaea; cursor: pointer; }
+.crtdo button:hover { background: #333; border-color: #4a4a4a; }
+
+/* Filter bar theme */
+.filter-bar { display: flex; gap: 10px; justify-content: center; margin: 12px auto; }
+.filter-btn { font-size: 1rem; padding: 8px 12px; border-radius: 10px; border: 1px solid #3a3a3a; background: #2b2b2b; color: #eaeaea; cursor: pointer; }
+.filter-btn:hover { background: #333; border-color: #4a4a4a; }
+.filter-btn.active { border-color: #28ce27; }

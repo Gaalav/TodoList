@@ -16,8 +16,8 @@ function App() {
 
   return (
     
-      <div>
-        <h1 style={{textAlign: "center"}}>ToDo-List</h1>
+      <div id='app'>
+        <h1 style={{textAlign: "center"}}>TODO - LIST</h1>
   <CreateTodo todos={todos} setTodos={setTodos} /> <br />
   <Todos todos={todos} setTodos={setTodos} />
       </div>

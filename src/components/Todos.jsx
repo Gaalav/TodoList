@@ -3,7 +3,7 @@ import { useState } from 'react'
 export function Todos({ todos, setTodos }) {
     const [editingIndex, setEditingIndex] = useState(null);
     const [editingText, setEditingText] = useState("");
-    const [filter, setFilter] = useState('all'); // all | active | completed
+    const [filter, setFilter] = useState('all'); 
 
     function toggleCompleted(index) {
         setTodos(prev => prev.map((todo, indx) => indx === index ? { ...todo, completed: !todo.completed } : todo));
@@ -20,54 +20,58 @@ export function Todos({ todos, setTodos }) {
 
     function saveEdit() {
         if (editingIndex === null) return;
-        setTodos(prev => prev.map((todo, idx) => idx === editingIndex ? { ...todo, task: editingText } : todo));
+        setTodos(prev => prev.map((todo, indx) => indx === editingIndex ? { ...todo, task: editingText } : todo));
         setEditingIndex(null);
         setEditingText("");
     }
 
     return (
         <div style={{ alignItems: 'center', justifyContent: "center" }}>
-            <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginBottom: 8 }}>
-                <button onClick={() => setFilter('all')}>All</button>
-                <button onClick={() => setFilter('active')}>Active</button>
-                <button onClick={() => setFilter('completed')}>Completed</button>
+            <div className="filter-bar">
+                <button className={`filter-btn ${filter==='all' ? 'active' : ''}`} onClick={() => setFilter('all')}>All</button>
+                <button className={`filter-btn ${filter==='active' ? 'active' : ''}`} onClick={() => setFilter('active')}>Active</button>
+                <button className={`filter-btn ${filter==='completed' ? 'active' : ''}`} onClick={() => setFilter('completed')}>Completed</button>
             </div>
             {todos.map((todo, index) => {
                 if (filter === 'active' && todo.completed) return null;
                 if (filter === 'completed' && !todo.completed) return null;
                 return (
-                    <div key={index} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: "center" }}>
+                    <div className="todo" key={index}>
+                        <div>
                         <input
                             type="checkbox"
                             checked={todo.completed}
                             disabled={todo.completed}
                             onChange={() => toggleCompleted(index)}
                         />
+                        </div>
                         {editingIndex === index ? (
-                            <>
+                            <>  <div>
                                 <input
                                     type="text"
                                     value={editingText}
                                     onChange={(e) => setEditingText(e.target.value)}
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter') saveEdit();
-                                        if (e.key === 'Escape') cancelEdit();
                                     }}
                                     autoFocus
                                 />
+                                </div>
+                                <div>
                                 <button onClick={saveEdit}>Save</button>
+                                </div>
                             </>
                         ) : (
                             <>
-                                <h3>{todo.task}</h3>
-                                <button id="editbtn" disabled={todo.completed} onClick={() => startEdit(index)}>
+                                <div><h3 className={todo.completed ? 'completed' : ''}>{todo.task}</h3></div>
+                                <div><button id="editbtn" disabled={todo.completed} onClick={() => startEdit(index)}>
                                     Edit
-                                </button>
+                                </button></div>
                             </>
                         )}
-                        <button onClick={() => deleteTodo(index)}>
+                        <div><button onClick={() => deleteTodo(index)}>
                             Delete
-                        </button>
+                        </button></div>
                     </div>
                 );
             })}
